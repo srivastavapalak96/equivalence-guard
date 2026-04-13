@@ -1,0 +1,13 @@
+Compiled from "Calculator.java"
+public class com.example.Calculator {
+  private final long seed;
+    descriptor: J
+  public com.example.Calculator(long);
+    descriptor: (J)V
+  public int add(int, int);
+    descriptor: (II)I
+  public java.lang.String greet(java.lang.String);
+    descriptor: (Ljava/lang/String;)Ljava/lang/String;
+  public static double mean(double[]);
+    descriptor: ([D)D
+}
