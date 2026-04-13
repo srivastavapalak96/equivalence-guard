@@ -124,7 +124,7 @@ def _build_method(member_header: str, descriptor: str) -> PublicMethod | None:
         return None
 
     is_static = "static " in member_header
-    name_part, _, _ = member_header.split("(", 1)
+    name_part = member_header.split("(", 1)[0]
     name = name_part.split()[-1]
     if name.endswith(";"):
         name = name[:-1]
