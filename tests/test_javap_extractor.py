@@ -42,3 +42,11 @@ def test_parse_calculator_lists_one_field() -> None:
 def test_expected_fqn_mismatch_raises() -> None:
     with pytest.raises(JavapExtractorError):
         parse_javap_output(_load("Calculator.txt"), expected_fqn="com.example.NotIt")
+
+
+def test_parse_interface_marks_is_interface() -> None:
+    public_class = parse_javap_output(_load("Greeter.txt"))
+    assert public_class.fqn == "com.example.Greeter"
+    assert public_class.is_interface is True
+    method_names = {method.name for method in public_class.methods}
+    assert {"greet", "shutdown"} <= method_names

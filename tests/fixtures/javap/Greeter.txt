@@ -1,0 +1,7 @@
+Compiled from "Greeter.java"
+public interface com.example.Greeter {
+  public abstract java.lang.String greet(java.lang.String);
+    descriptor: (Ljava/lang/String;)Ljava/lang/String;
+  public abstract void shutdown();
+    descriptor: ()V
+}
