@@ -105,8 +105,8 @@ def _values_equal(left: Any, right: Any) -> bool:
     if isinstance(left, float) and isinstance(right, float):
         if left != left and right != right:  # both NaN
             return True
-        return left == right
-    return left == right
+        return bool(left == right)
+    return bool(left == right)
 
 
 def _side_effects_equal(
