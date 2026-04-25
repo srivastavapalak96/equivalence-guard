@@ -9,6 +9,9 @@ Prove that an AI-refactored Java module didn't change observable behavior.
 - Generates deterministic property-based test cases per public method, seeded so re-runs are byte-identical.
 - Compares two `InvocationOutcome`s and classifies the result as
   `EQUIVALENT` / `DIVERGENT_RETURN` / `DIVERGENT_EXCEPTION` / `DIVERGENT_SIDE_EFFECT` / `UNDECIDED`.
+- A small Java harness (`tools/runner-harness/`) loads two jars on isolated
+  `URLClassLoader`s and invokes a method against each, returning the outcomes
+  as JSON for the Python comparator.
 
 ## Status
 
@@ -19,13 +22,25 @@ Early development. Local CLI only.
 ```bash
 python3 -m venv .venv && source .venv/bin/activate
 make install
-make check       # ruff + mypy --strict + pytest
+make check                    # ruff + mypy --strict + unit tests
+```
+
+Build the runner harness (one-time):
+
+```bash
+mvn -q -DskipTests -f tools/runner-harness/pom.xml package
 ```
 
 Inspect a class file:
 
 ```bash
 eq-guard --extract path/to/classes com.example.Calculator
+```
+
+Run integration tests against real `javac` + the harness:
+
+```bash
+EQ_INTEGRATION=1 python -m pytest tests/integration -q
 ```
 
 ## Layout
