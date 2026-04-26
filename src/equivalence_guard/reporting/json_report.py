@@ -39,11 +39,11 @@ def render_json_report(
         "counts_by_verdict": dict(summary.counts_by_verdict),
         "is_clean": summary.is_clean,
     }
-    payload_cases = [asdict(comparison) for comparison in comparisons]
-    for case in payload_cases:
-        verdict = case.get("verdict")
-        if hasattr(verdict, "value"):
-            case["verdict"] = verdict.value
+    payload_cases: list[dict[str, object]] = []
+    for comparison in comparisons:
+        case_dict = asdict(comparison)
+        case_dict["verdict"] = comparison.verdict.value
+        payload_cases.append(case_dict)
     exit_code = _exit_code_for(summary, block_on_undecided=block_on_undecided)
     return JsonReport(summary=payload_summary, cases=payload_cases, exit_code=exit_code)
 
