@@ -46,6 +46,7 @@ public final class Harness {
             return;
         }
 
+        SideEffectRecorder recorder = new SideEffectRecorder();
         try (URLClassLoader loader = new URLClassLoader(
                 new URL[] { jarPath.toUri().toURL() },
                 ClassLoader.getPlatformClassLoader())) {
@@ -55,12 +56,15 @@ public final class Harness {
             Object instance = klass.getDeclaredConstructor().newInstance();
             Object[] coerced = coerceArgs(method, methodArgs);
             Object returnValue = method.invoke(instance, coerced);
+            List<String> sideEffects = recorder.stop();
 
-            emitJsonOk(returnValue);
+            emitJsonOk(returnValue, sideEffects);
         } catch (java.lang.reflect.InvocationTargetException reflective) {
+            List<String> sideEffects = recorder.stop();
             Throwable cause = reflective.getCause() != null ? reflective.getCause() : reflective;
-            emitJsonThrew(cause.getClass().getName(), cause.getMessage());
+            emitJsonThrew(cause.getClass().getName(), cause.getMessage(), sideEffects);
         } catch (Exception other) {
+            recorder.close();
             emitJsonError("harness_failure", other.getClass().getName() + ": " + other.getMessage());
             System.exit(1);
         }
@@ -111,23 +115,38 @@ public final class Harness {
 
     // --- JSON emit (no third-party deps to keep the harness fat-jar tiny) ----
 
-    private static void emitJsonOk(Object returnValue) {
+    private static void emitJsonOk(Object returnValue, List<String> sideEffects) {
         StringBuilder sb = new StringBuilder();
         sb.append("{");
         sb.append("\"status\":\"ok\",");
-        sb.append("\"return_value\":").append(jsonValue(returnValue));
+        sb.append("\"return_value\":").append(jsonValue(returnValue)).append(",");
+        sb.append("\"side_effects\":").append(jsonStringArray(sideEffects));
         sb.append("}");
         System.out.println(sb.toString());
     }
 
-    private static void emitJsonThrew(String fqn, String message) {
+    private static void emitJsonThrew(String fqn, String message, List<String> sideEffects) {
         StringBuilder sb = new StringBuilder();
         sb.append("{");
         sb.append("\"status\":\"threw\",");
         sb.append("\"exception_fqn\":").append(jsonString(fqn)).append(",");
-        sb.append("\"exception_message\":").append(jsonString(message));
+        sb.append("\"exception_message\":").append(jsonString(message)).append(",");
+        sb.append("\"side_effects\":").append(jsonStringArray(sideEffects));
         sb.append("}");
         System.out.println(sb.toString());
+    }
+
+    private static String jsonStringArray(List<String> values) {
+        StringBuilder sb = new StringBuilder();
+        sb.append("[");
+        for (int i = 0; i < values.size(); i++) {
+            if (i > 0) {
+                sb.append(",");
+            }
+            sb.append(jsonString(values.get(i)));
+        }
+        sb.append("]");
+        return sb.toString();
     }
 
     private static void emitJsonError(String code, String message) {
