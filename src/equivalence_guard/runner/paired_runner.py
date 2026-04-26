@@ -88,13 +88,14 @@ def _parse_harness_output(stdout: str, *, case_id: str) -> InvocationOutcome:
     line = stdout.strip().splitlines()[-1]
     payload = json.loads(line)
     status = payload.get("status")
+    side_effects = _coerce_string_tuple(payload.get("side_effects"))
     if status == "ok":
         return InvocationOutcome(
             case_id=case_id,
             return_value=payload.get("return_value"),
             threw_exception_fqn=None,
             threw_exception_message=None,
-            side_effect_log=(),
+            side_effect_log=side_effects,
         )
     if status == "threw":
         return InvocationOutcome(
@@ -102,6 +103,12 @@ def _parse_harness_output(stdout: str, *, case_id: str) -> InvocationOutcome:
             return_value=None,
             threw_exception_fqn=payload.get("exception_fqn"),
             threw_exception_message=payload.get("exception_message"),
-            side_effect_log=(),
+            side_effect_log=side_effects,
         )
     raise HarnessFailureError(f"unexpected harness status {status!r} for case {case_id}")
+
+
+def _coerce_string_tuple(value: object) -> tuple[str, ...]:
+    if not isinstance(value, list):
+        return ()
+    return tuple(item for item in value if isinstance(item, str))
