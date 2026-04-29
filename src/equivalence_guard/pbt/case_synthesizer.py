@@ -24,10 +24,17 @@ def synthesize_cases(
     """Build invocation cases for every (filtered) method on ``public_class``.
 
     ``method_filter`` is an optional set of method names to include; when
-    omitted, every public method is exercised.
+    omitted, every public method is exercised. Constructors (which javap
+    surfaces as a method named after the class) are always skipped: the
+    harness already default-constructs an instance before invoking the target,
+    and constructors produce no observable behavior in our model.
     """
 
-    selected = _select_methods(public_class.methods, method_filter)
+    selected = _select_methods(
+        methods=public_class.methods,
+        class_fqn=public_class.fqn,
+        method_filter=method_filter,
+    )
     cases: list[InvocationCase] = []
     for method in selected:
         descriptors = tuple(parameter.type_descriptor for parameter in method.parameters)
@@ -50,13 +57,19 @@ def synthesize_cases(
 
 
 def _select_methods(
+    *,
     methods: tuple[PublicMethod, ...],
+    class_fqn: str,
     method_filter: Iterable[str] | None,
 ) -> list[PublicMethod]:
+    simple_name = class_fqn.rsplit(".", 1)[-1]
+    callable_methods = [
+        m for m in methods if m.name not in {class_fqn, simple_name, "<init>"}
+    ]
     if method_filter is None:
-        return list(methods)
+        return callable_methods
     keep = set(method_filter)
-    return [method for method in methods if method.name in keep]
+    return [method for method in callable_methods if method.name in keep]
 
 
 def _method_seed(base_seed: int, method: PublicMethod) -> int:
