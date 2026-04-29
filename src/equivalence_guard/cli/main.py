@@ -6,6 +6,15 @@ import argparse
 from pathlib import Path
 
 from equivalence_guard.extraction import JavapExtractor, JavapExtractorError
+from equivalence_guard.pbt import synthesize_cases
+from equivalence_guard.reporting import render_json_report, summarize
+from equivalence_guard.reporting.json_report import report_to_json_string
+from equivalence_guard.runner import (
+    HarnessFailureError,
+    HarnessNotBuiltError,
+    PairedRunner,
+    compare_outcomes,
+)
 from equivalence_guard.version import __version__
 
 
@@ -17,6 +26,26 @@ def build_parser() -> argparse.ArgumentParser:
         nargs=2,
         metavar=("CLASSPATH", "CLASS_FQN"),
         help="run javap and print a JSON snapshot of the public API for one class",
+    )
+    parser.add_argument(
+        "--check",
+        nargs=3,
+        metavar=("BEFORE_JAR", "AFTER_JAR", "CLASS_FQN"),
+        help="run the equivalence pipeline against the named class on both jars",
+    )
+    parser.add_argument(
+        "--seed", type=int, default=1, help="seed for property-based input generation"
+    )
+    parser.add_argument(
+        "--cases-per-method",
+        type=int,
+        default=10,
+        help="number of generated invocation cases per public method",
+    )
+    parser.add_argument(
+        "--block-on-undecided",
+        action="store_true",
+        help="exit non-zero when any comparison is UNDECIDED",
     )
     return parser
 
@@ -40,8 +69,58 @@ def main() -> int:
             return 2
         print(public_class.model_dump_json(indent=2))
         return 0
+    if args.check is not None:
+        return _run_check(
+            before_jar=Path(args.check[0]),
+            after_jar=Path(args.check[1]),
+            class_fqn=args.check[2],
+            seed=args.seed,
+            cases_per_method=args.cases_per_method,
+            block_on_undecided=args.block_on_undecided,
+        )
     parser.print_help()
     return 0
+
+
+def _run_check(
+    *,
+    before_jar: Path,
+    after_jar: Path,
+    class_fqn: str,
+    seed: int,
+    cases_per_method: int,
+    block_on_undecided: bool,
+) -> int:
+    extractor = JavapExtractor()
+    try:
+        public_class = extractor.extract_class(classpath=before_jar, class_fqn=class_fqn)
+    except JavapExtractorError as exc:
+        print(f"error: {exc}")
+        return 2
+
+    cases = synthesize_cases(
+        public_class=public_class, seed=seed, case_count=cases_per_method
+    )
+    runner = PairedRunner()
+    comparisons = []
+    for case in cases:
+        try:
+            before, after = runner.run_case(
+                case=case, jar_before=before_jar, jar_after=after_jar
+            )
+        except (HarnessNotBuiltError, HarnessFailureError) as exc:
+            print(f"error: {exc}")
+            return 2
+        comparisons.append(compare_outcomes(before=before, after=after))
+
+    summary = summarize(class_fqn=class_fqn, comparisons=comparisons)
+    report = render_json_report(
+        summary=summary,
+        comparisons=comparisons,
+        block_on_undecided=block_on_undecided,
+    )
+    print(report_to_json_string(report))
+    return report.exit_code
 
 
 if __name__ == "__main__":
