@@ -1,60 +1,83 @@
 # equivalence-guard
 
-Prove that an AI-refactored Java module didn't change observable behavior.
+Prove that a refactored Java module didn't change observable behavior.
 
-## What it does (so far)
+## What it does
 
-- Reads `javap -p -s` output and produces a typed `PublicApi` snapshot.
-- Diffs two `PublicClass` snapshots into added / removed / changed methods + fields.
-- Generates deterministic property-based test cases per public method, seeded so re-runs are byte-identical.
-- Compares two `InvocationOutcome`s and classifies the result as
-  `EQUIVALENT` / `DIVERGENT_RETURN` / `DIVERGENT_EXCEPTION` / `DIVERGENT_SIDE_EFFECT` / `UNDECIDED`.
-- A small Java harness (`tools/runner-harness/`) loads two jars on isolated
-  `URLClassLoader`s and invokes a method against each, returning the outcomes
-  as JSON for the Python comparator.
+Given two jars (a `before.jar` and an `after.jar` of the same module), `eq-guard`:
 
-## Status
+1. Reads `javap -p -s` to extract the public API of a target class.
+2. Generates deterministic property-based invocation cases per public method, seeded for replay.
+3. Runs every case against both jars in one JVM, on isolated `URLClassLoader`s, and captures `(returnValue, thrownException, sideEffectLog)`.
+4. Compares the two outcomes per case and emits one of `equivalent` / `divergent_return` / `divergent_exception` / `divergent_side_effect` / `undecided`.
+5. Prints a JSON report and exits `0` (clean), `1` (undecided, `--block-on-undecided`) or `2` (divergent — block the PR).
 
-Early development. Local CLI only.
+The `URLClassLoader` pairing is what lets us load the same FQN class from two different jars in one JVM without conflict; the side-effect recorder captures `stdout`/`stderr` writes per invocation, so log drift between two refactor variants is caught even when return values match.
 
 ## Quickstart
 
 ```bash
 python3 -m venv .venv && source .venv/bin/activate
 make install
-make check                    # ruff + mypy --strict + unit tests
-```
+make check                                  # ruff + mypy --strict + unit tests
 
-Build the runner harness (one-time):
-
-```bash
+# build the JVM harness once (Maven 3.9+, JDK 17+)
 mvn -q -DskipTests -f tools/runner-harness/pom.xml package
-```
 
-Inspect a class file:
-
-```bash
+# inspect the public API of a class
 eq-guard --extract path/to/classes com.example.Calculator
+
+# run the full equivalence pipeline
+eq-guard --check before.jar after.jar com.example.Calculator \
+         --cases-per-method 20 --seed 1
 ```
 
-Run integration tests against real `javac` + the harness:
+Sample output (truncated):
 
-```bash
-EQ_INTEGRATION=1 python -m pytest tests/integration -q
+```json
+{
+  "exit_code": 2,
+  "summary": {
+    "class_fqn": "com.example.Adder",
+    "case_count": 3,
+    "equivalent_count": 0,
+    "divergent_count": 3,
+    "is_clean": false
+  },
+  "cases": [
+    {"case_id": "add#0", "verdict": "divergent_return",
+     "summary": "return value: before=7756, after=7757"},
+    ...
+  ]
+}
 ```
 
 ## Layout
 
 ```
 src/equivalence_guard/
-├── cli/             # argparse entry point
-├── extraction/      # javap -> PublicClass parser
-├── pbt/             # property-based input generation + per-class case synth
-├── runner/          # invocation case shape + outcome comparator
-├── diff/            # structural diff over two PublicClass snapshots
-├── schemas.py       # shared Pydantic types
+├── cli/                 # argparse entry point
+├── extraction/          # javap -> PublicClass parser
+├── pbt/                 # descriptor-driven input generation + per-class case synth
+├── runner/              # invocation case shape, paired-JVM driver, outcome comparator
+├── reporting/           # summary + JSON report shapes
+├── diff/                # structural diff over two PublicClass snapshots
+├── schemas.py           # shared Pydantic types
 └── version.py
+tools/runner-harness/    # JVM harness: URLClassLoader pair + side-effect recorder
+tests/
+├── unit (~9 files, ~43 cases)
+└── integration/         # gated on EQ_INTEGRATION=1; real javac + jar + harness
 ```
+
+## Running tests
+
+```bash
+make test                                          # unit only, fast
+EQ_INTEGRATION=1 python -m pytest tests/integration -q   # real systems
+```
+
+CI on every push runs the unit suite; a nightly job runs the integration suite (real `javac`, real `jar`, real harness invocation).
 
 ## License
 
