@@ -7,7 +7,7 @@ from pathlib import Path
 
 from equivalence_guard.extraction import JavapExtractor, JavapExtractorError
 from equivalence_guard.pbt import synthesize_cases
-from equivalence_guard.reporting import render_json_report, summarize
+from equivalence_guard.reporting import render_html_report, render_json_report, summarize
 from equivalence_guard.reporting.json_report import report_to_json_string
 from equivalence_guard.runner import (
     HarnessFailureError,
@@ -47,6 +47,11 @@ def build_parser() -> argparse.ArgumentParser:
         action="store_true",
         help="exit non-zero when any comparison is UNDECIDED",
     )
+    parser.add_argument(
+        "--report-html",
+        metavar="PATH",
+        help="also write a self-contained HTML report to PATH",
+    )
     return parser
 
 
@@ -77,6 +82,7 @@ def main() -> int:
             seed=args.seed,
             cases_per_method=args.cases_per_method,
             block_on_undecided=args.block_on_undecided,
+            html_report_path=Path(args.report_html) if args.report_html else None,
         )
     parser.print_help()
     return 0
@@ -90,6 +96,7 @@ def _run_check(
     seed: int,
     cases_per_method: int,
     block_on_undecided: bool,
+    html_report_path: Path | None,
 ) -> int:
     extractor = JavapExtractor()
     try:
@@ -119,6 +126,11 @@ def _run_check(
         comparisons=comparisons,
         block_on_undecided=block_on_undecided,
     )
+    if html_report_path is not None:
+        html_report_path.parent.mkdir(parents=True, exist_ok=True)
+        html_report_path.write_text(
+            render_html_report(summary=summary, comparisons=comparisons)
+        )
     print(report_to_json_string(report))
     return report.exit_code
 
