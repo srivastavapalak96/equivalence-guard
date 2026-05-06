@@ -1,0 +1,23 @@
+flowchart TD
+  classDef io fill:#e8f0fe,stroke:#1a73e8,stroke-width:2px
+  classDef step fill:#f1f8e9,stroke:#1f883d
+  classDef gate fill:#fff3cd,stroke:#856404
+  classDef out fill:#fde7e9,stroke:#d1242f
+
+  In1[(before.jar)]:::io
+  In2[(after.jar)]:::io
+  In1 --> Extract
+  In2 -. same FQN .-> Extract
+
+  Extract[1. javap_extractor<br/>parse public API]:::step
+  Extract --> Synth[2. case_synthesizer<br/>seeded random invocations]:::step
+  Synth --> Run[3. paired_runner<br/>two URLClassLoaders<br/>in one JVM]:::step
+  Run --> Capture[4. side-effect recorder<br/>stdout / stderr per call]:::step
+  Capture --> Compare[5. outcome_comparator<br/>verdict per case]:::step
+
+  Compare --> Sum[6. summarize<br/>per-class roll-up]:::step
+  Sum --> Json[(JSON report)]:::out
+  Sum --> Html[(static HTML report)]:::out
+  Sum --> Gate{exit code}:::gate
+  Gate -- 0 clean --> Done([CI green])
+  Gate -- 2 divergent --> Block([CI fails: block PR])
