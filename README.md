@@ -2,6 +2,8 @@
 
 Prove that a refactored Java module didn't change observable behavior.
 
+![pipeline](docs/diagrams/pipeline.png)
+
 ## What it does
 
 Given two jars (a `before.jar` and an `after.jar` of the same module), `eq-guard`:
@@ -29,7 +31,8 @@ eq-guard --extract path/to/classes com.example.Calculator
 
 # run the full equivalence pipeline
 eq-guard --check before.jar after.jar com.example.Calculator \
-         --cases-per-method 20 --seed 1
+         --cases-per-method 20 --seed 1 \
+         --report-html report.html
 ```
 
 Sample output (truncated):
