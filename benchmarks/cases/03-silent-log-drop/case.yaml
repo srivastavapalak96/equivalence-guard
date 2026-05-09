@@ -1,0 +1,5 @@
+id: "03-silent-log-drop"
+description: "Agent removed an audit log statement; return value unchanged."
+class_fqn: "com.example.Auditor"
+category: "behaviour-divergent"
+expected_verdict_for_all_cases: "divergent_side_effect"

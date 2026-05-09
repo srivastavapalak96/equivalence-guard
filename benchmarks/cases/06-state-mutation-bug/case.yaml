@@ -1,0 +1,5 @@
+id: "06-state-mutation-bug"
+description: "Agent rewrote a string format; observable string changed."
+class_fqn: "com.example.Greeter"
+category: "behaviour-divergent"
+expected_verdict_for_all_cases: "divergent_return"

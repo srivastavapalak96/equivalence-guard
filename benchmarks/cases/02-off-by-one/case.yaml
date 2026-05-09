@@ -1,0 +1,5 @@
+id: "02-off-by-one"
+description: "Agent introduced an off-by-one when 'simplifying' an increment."
+class_fqn: "com.example.Counter"
+category: "behaviour-divergent"
+expected_verdict_for_all_cases: "divergent_return"

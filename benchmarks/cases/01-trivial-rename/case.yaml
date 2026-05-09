@@ -1,0 +1,5 @@
+id: "01-trivial-rename"
+description: "Local variable renames only; observable behaviour identical."
+class_fqn: "com.example.Calc"
+category: "behaviour-preserving"
+expected_verdict_for_all_cases: "equivalent"

@@ -1,0 +1,5 @@
+id: "04-exception-swap"
+description: "Agent swapped IllegalArgumentException for NullPointerException."
+class_fqn: "com.example.Validator"
+category: "behaviour-divergent"
+expected_verdict_for_all_cases: "divergent_exception"

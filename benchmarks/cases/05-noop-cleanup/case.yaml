@@ -1,0 +1,5 @@
+id: "05-noop-cleanup"
+description: "Agent inlined a temp variable; behaviour identical."
+class_fqn: "com.example.Multiplier"
+category: "behaviour-preserving"
+expected_verdict_for_all_cases: "equivalent"
