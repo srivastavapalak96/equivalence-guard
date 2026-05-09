@@ -82,6 +82,23 @@ EQ_INTEGRATION=1 python -m pytest tests/integration -q   # real systems
 
 CI on every push runs the unit suite; a nightly job runs the integration suite (real `javac`, real `jar`, real harness invocation).
 
+## Empirical study
+
+A small benchmark suite under `benchmarks/cases/` exercises the comparator
+end-to-end against six hand-curated micro-cases (one per verdict shape).
+Round 1 results: **6/6 cases classified correctly** (4 true positives,
+2 true negatives, 0 FP, 0 FN). Methodology, threats to validity, and the
+round-2 plan are written up in [`docs/empirical-study.md`](docs/empirical-study.md);
+raw per-case reports are at `benchmarks/results/`.
+
+Re-run with:
+
+```bash
+make harness
+pip install -e ".[dev,benchmarks]"
+python benchmarks/run_benchmarks.py --cases-per-method 5 --seed 42
+```
+
 ## License
 
 MIT.

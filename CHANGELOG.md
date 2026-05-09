@@ -17,6 +17,11 @@ All user-facing changes are tracked here. Pre-1.0 the format is intentionally lo
 - Integration test suite (gated on `EQ_INTEGRATION=1`) that compiles two
   jar variants on the fly and exercises the full pipeline.
 
+### Empirical study
+- Round 1 (N=6 hand-curated micro-cases): 6/6 cases classified correctly
+  (4 TP, 2 TN, 0 FP, 0 FN). Reproducible via
+  `python benchmarks/run_benchmarks.py`. See `docs/empirical-study.md`.
+
 ### Fixed
 - Synthesizer no longer produces invocation cases for the constructor entry
   surfaced by javap (which is named after the class FQN).
