@@ -1,0 +1,40 @@
+{
+  "cases": [
+    {
+      "case_id": "audit#0",
+      "summary": "side-effect log differs: before=('stderr:AUDIT: amount=-9445',), after=()",
+      "verdict": "divergent_side_effect"
+    },
+    {
+      "case_id": "audit#1",
+      "summary": "side-effect log differs: before=('stderr:AUDIT: amount=9083',), after=()",
+      "verdict": "divergent_side_effect"
+    },
+    {
+      "case_id": "audit#2",
+      "summary": "side-effect log differs: before=('stderr:AUDIT: amount=-4770',), after=()",
+      "verdict": "divergent_side_effect"
+    },
+    {
+      "case_id": "audit#3",
+      "summary": "side-effect log differs: before=('stderr:AUDIT: amount=1129',), after=()",
+      "verdict": "divergent_side_effect"
+    },
+    {
+      "case_id": "audit#4",
+      "summary": "side-effect log differs: before=('stderr:AUDIT: amount=1833',), after=()",
+      "verdict": "divergent_side_effect"
+    }
+  ],
+  "exit_code": 2,
+  "summary": {
+    "case_count": 5,
+    "class_fqn": "com.example.Auditor",
+    "counts_by_verdict": {
+      "divergent_side_effect": 5
+    },
+    "divergent_count": 5,
+    "equivalent_count": 0,
+    "is_clean": false
+  }
+}

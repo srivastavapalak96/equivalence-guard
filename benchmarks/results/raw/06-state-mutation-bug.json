@@ -1,0 +1,40 @@
+{
+  "cases": [
+    {
+      "case_id": "greet#0",
+      "summary": "return value: before='hello ieb44VqALvtDeDY', after='Hi, ieb44VqALvtDeDY!'",
+      "verdict": "divergent_return"
+    },
+    {
+      "case_id": "greet#1",
+      "summary": "return value: before='hello CrfdWaSZJ6FUXqbwQ3X2j', after='Hi, CrfdWaSZJ6FUXqbwQ3X2j!'",
+      "verdict": "divergent_return"
+    },
+    {
+      "case_id": "greet#2",
+      "summary": "return value: before='hello R', after='Hi, R!'",
+      "verdict": "divergent_return"
+    },
+    {
+      "case_id": "greet#3",
+      "summary": "return value: before='hello 0Ggt8lhmFfPm0aaIzhcee', after='Hi, 0Ggt8lhmFfPm0aaIzhcee!'",
+      "verdict": "divergent_return"
+    },
+    {
+      "case_id": "greet#4",
+      "summary": "return value: before='hello jQoJ21I4DF7NRRQ6f', after='Hi, jQoJ21I4DF7NRRQ6f!'",
+      "verdict": "divergent_return"
+    }
+  ],
+  "exit_code": 2,
+  "summary": {
+    "case_count": 5,
+    "class_fqn": "com.example.Greeter",
+    "counts_by_verdict": {
+      "divergent_return": 5
+    },
+    "divergent_count": 5,
+    "equivalent_count": 0,
+    "is_clean": false
+  }
+}

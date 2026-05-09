@@ -1,0 +1,65 @@
+{
+  "cases": [
+    {
+      "case_id": "sum#0",
+      "summary": "all observable signals match",
+      "verdict": "equivalent"
+    },
+    {
+      "case_id": "sum#1",
+      "summary": "all observable signals match",
+      "verdict": "equivalent"
+    },
+    {
+      "case_id": "sum#2",
+      "summary": "all observable signals match",
+      "verdict": "equivalent"
+    },
+    {
+      "case_id": "sum#3",
+      "summary": "all observable signals match",
+      "verdict": "equivalent"
+    },
+    {
+      "case_id": "sum#4",
+      "summary": "all observable signals match",
+      "verdict": "equivalent"
+    },
+    {
+      "case_id": "diff#0",
+      "summary": "all observable signals match",
+      "verdict": "equivalent"
+    },
+    {
+      "case_id": "diff#1",
+      "summary": "all observable signals match",
+      "verdict": "equivalent"
+    },
+    {
+      "case_id": "diff#2",
+      "summary": "all observable signals match",
+      "verdict": "equivalent"
+    },
+    {
+      "case_id": "diff#3",
+      "summary": "all observable signals match",
+      "verdict": "equivalent"
+    },
+    {
+      "case_id": "diff#4",
+      "summary": "all observable signals match",
+      "verdict": "equivalent"
+    }
+  ],
+  "exit_code": 0,
+  "summary": {
+    "case_count": 10,
+    "class_fqn": "com.example.Calc",
+    "counts_by_verdict": {
+      "equivalent": 10
+    },
+    "divergent_count": 0,
+    "equivalent_count": 10,
+    "is_clean": true
+  }
+}

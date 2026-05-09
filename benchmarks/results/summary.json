@@ -1,0 +1,69 @@
+[
+  {
+    "case_id": "01-trivial-rename",
+    "classification": "true_negative",
+    "expected_category": "behaviour-preserving",
+    "expected_verdict": "equivalent",
+    "observed_exit_code": 0,
+    "observed_verdict_counts": {
+      "equivalent": 10
+    },
+    "raw_report_path": "benchmarks/results/raw/01-trivial-rename.json"
+  },
+  {
+    "case_id": "02-off-by-one",
+    "classification": "true_positive",
+    "expected_category": "behaviour-divergent",
+    "expected_verdict": "divergent_return",
+    "observed_exit_code": 2,
+    "observed_verdict_counts": {
+      "divergent_return": 5
+    },
+    "raw_report_path": "benchmarks/results/raw/02-off-by-one.json"
+  },
+  {
+    "case_id": "03-silent-log-drop",
+    "classification": "true_positive",
+    "expected_category": "behaviour-divergent",
+    "expected_verdict": "divergent_side_effect",
+    "observed_exit_code": 2,
+    "observed_verdict_counts": {
+      "divergent_side_effect": 5
+    },
+    "raw_report_path": "benchmarks/results/raw/03-silent-log-drop.json"
+  },
+  {
+    "case_id": "04-exception-swap",
+    "classification": "true_positive",
+    "expected_category": "behaviour-divergent",
+    "expected_verdict": "divergent_exception",
+    "observed_exit_code": 2,
+    "observed_verdict_counts": {
+      "divergent_exception": 3,
+      "equivalent": 2
+    },
+    "raw_report_path": "benchmarks/results/raw/04-exception-swap.json"
+  },
+  {
+    "case_id": "05-noop-cleanup",
+    "classification": "true_negative",
+    "expected_category": "behaviour-preserving",
+    "expected_verdict": "equivalent",
+    "observed_exit_code": 0,
+    "observed_verdict_counts": {
+      "equivalent": 5
+    },
+    "raw_report_path": "benchmarks/results/raw/05-noop-cleanup.json"
+  },
+  {
+    "case_id": "06-state-mutation-bug",
+    "classification": "true_positive",
+    "expected_category": "behaviour-divergent",
+    "expected_verdict": "divergent_return",
+    "observed_exit_code": 2,
+    "observed_verdict_counts": {
+      "divergent_return": 5
+    },
+    "raw_report_path": "benchmarks/results/raw/06-state-mutation-bug.json"
+  }
+]

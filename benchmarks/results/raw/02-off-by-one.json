@@ -1,0 +1,40 @@
+{
+  "cases": [
+    {
+      "case_id": "next#0",
+      "summary": "return value: before=-1424, after=-1423",
+      "verdict": "divergent_return"
+    },
+    {
+      "case_id": "next#1",
+      "summary": "return value: before=3421, after=3422",
+      "verdict": "divergent_return"
+    },
+    {
+      "case_id": "next#2",
+      "summary": "return value: before=1638, after=1639",
+      "verdict": "divergent_return"
+    },
+    {
+      "case_id": "next#3",
+      "summary": "return value: before=2449, after=2450",
+      "verdict": "divergent_return"
+    },
+    {
+      "case_id": "next#4",
+      "summary": "return value: before=-6009, after=-6008",
+      "verdict": "divergent_return"
+    }
+  ],
+  "exit_code": 2,
+  "summary": {
+    "case_count": 5,
+    "class_fqn": "com.example.Counter",
+    "counts_by_verdict": {
+      "divergent_return": 5
+    },
+    "divergent_count": 5,
+    "equivalent_count": 0,
+    "is_clean": false
+  }
+}

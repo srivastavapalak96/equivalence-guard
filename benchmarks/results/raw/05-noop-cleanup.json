@@ -1,0 +1,40 @@
+{
+  "cases": [
+    {
+      "case_id": "product#0",
+      "summary": "all observable signals match",
+      "verdict": "equivalent"
+    },
+    {
+      "case_id": "product#1",
+      "summary": "all observable signals match",
+      "verdict": "equivalent"
+    },
+    {
+      "case_id": "product#2",
+      "summary": "all observable signals match",
+      "verdict": "equivalent"
+    },
+    {
+      "case_id": "product#3",
+      "summary": "all observable signals match",
+      "verdict": "equivalent"
+    },
+    {
+      "case_id": "product#4",
+      "summary": "all observable signals match",
+      "verdict": "equivalent"
+    }
+  ],
+  "exit_code": 0,
+  "summary": {
+    "case_count": 5,
+    "class_fqn": "com.example.Multiplier",
+    "counts_by_verdict": {
+      "equivalent": 5
+    },
+    "divergent_count": 0,
+    "equivalent_count": 5,
+    "is_clean": true
+  }
+}

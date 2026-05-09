@@ -1,0 +1,41 @@
+{
+  "cases": [
+    {
+      "case_id": "requirePositive#0",
+      "summary": "all observable signals match",
+      "verdict": "equivalent"
+    },
+    {
+      "case_id": "requirePositive#1",
+      "summary": "both threw, but different types: before=java.lang.IllegalArgumentException, after=java.lang.NullPointerException",
+      "verdict": "divergent_exception"
+    },
+    {
+      "case_id": "requirePositive#2",
+      "summary": "all observable signals match",
+      "verdict": "equivalent"
+    },
+    {
+      "case_id": "requirePositive#3",
+      "summary": "both threw, but different types: before=java.lang.IllegalArgumentException, after=java.lang.NullPointerException",
+      "verdict": "divergent_exception"
+    },
+    {
+      "case_id": "requirePositive#4",
+      "summary": "both threw, but different types: before=java.lang.IllegalArgumentException, after=java.lang.NullPointerException",
+      "verdict": "divergent_exception"
+    }
+  ],
+  "exit_code": 2,
+  "summary": {
+    "case_count": 5,
+    "class_fqn": "com.example.Validator",
+    "counts_by_verdict": {
+      "divergent_exception": 3,
+      "equivalent": 2
+    },
+    "divergent_count": 3,
+    "equivalent_count": 2,
+    "is_clean": false
+  }
+}
