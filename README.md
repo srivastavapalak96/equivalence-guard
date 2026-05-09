@@ -12,7 +12,7 @@ Given two jars (a `before.jar` and an `after.jar` of the same module), `eq-guard
 2. Generates deterministic property-based invocation cases per public method, seeded for replay.
 3. Runs every case against both jars in one JVM, on isolated `URLClassLoader`s, and captures `(returnValue, thrownException, sideEffectLog)`.
 4. Compares the two outcomes per case and emits one of `equivalent` / `divergent_return` / `divergent_exception` / `divergent_side_effect` / `undecided`.
-5. Prints a JSON report and exits `0` (clean), `1` (undecided, `--block-on-undecided`) or `2` (divergent — block the PR).
+5. Prints a JSON report and exits `0` (clean), `1` (undecided, `--block-on-undecided`) or `2` (divergent -- block the PR).
 
 The `URLClassLoader` pairing is what lets us load the same FQN class from two different jars in one JVM without conflict; the side-effect recorder captures `stdout`/`stderr` writes per invocation, so log drift between two refactor variants is caught even when return values match.
 
