@@ -4,10 +4,9 @@
 
 ## Question
 
-When an LLM agent (Claude Code, Cursor, Copilot Workspace, Aider) opens a PR
-that refactors a Java module, how often does the refactor preserve observable
-behaviour, and how often is `equivalence-guard` able to detect a real
-divergence before merge?
+When an LLM coding agent opens a PR that refactors a Java module, how often
+does the refactor preserve observable behaviour, and how often is
+`equivalence-guard` able to detect a real divergence before merge?
 
 ## Corpus
 
